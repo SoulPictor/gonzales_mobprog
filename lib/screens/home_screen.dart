@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
+import '../screens/profile_screen.dart';
 import '../widgets/custom_font.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -23,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
       case 1:
         return 'Notifications';
       case 2:
-        return 'Profile';
+        return 'Ken Gonzales';
       default:
         return 'konek';
     }
@@ -38,8 +39,8 @@ class _HomeScreenState extends State<HomeScreen> {
         elevation: 2,
         title: CustomFont(
           text: _getAppBarTitle(),
-          fontSize: ScreenUtil().setSp(25),
-          color: _selectedIndex == 0 ? FB_PRIMARY : Colors.black,
+          fontSize: ScreenUtil().setSp(22),
+          color: _selectedIndex == 1 ? Colors.black : FB_PRIMARY,
           fontFamily: _selectedIndex == 0 ? 'Klavika' : 'Frutiger',
           fontWeight: FontWeight.bold,
         ),
@@ -54,14 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
-          Center(
-            child: CustomFont(
-              text: 'Kenneth Gonzales • Profile',
-              fontSize: 18,
-              color: FB_DARK_PRIMARY,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+          ProfileScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(

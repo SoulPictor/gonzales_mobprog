@@ -1,30 +1,79 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../constants.dart';
 import 'custom_font.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final bool hasImage;
-  final String profileImage;
+  final String profileImageUrl;
   final String currentUserImage;
-  final String? postImage;
+  final String? imageUrl;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
     this.numOfLikes = 0,
     this.hasImage = false,
-    this.profileImage = 'https://picsum.photos/seed/avatar1/150/150',
-    this.currentUserImage = 'https://picsum.photos/seed/currentuser/150/150',
-    this.postImage,
+    this.profileImageUrl = '',
+    this.currentUserImage = 'assets/images/profile.jpg',
+    this.imageUrl,
   });
+
+  ImageProvider? _resolveImageProvider(String? path) {
+    if (path == null || path.trim().isEmpty) return null;
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      return NetworkImage(path);
+    }
+    return AssetImage(path);
+  }
+
+  Widget _buildPostImage(String? path) {
+    if (path == null || path.trim().isEmpty) {
+      return Container(
+        width: double.infinity,
+        height: ScreenUtil().setHeight(180),
+        color: Colors.grey[200],
+        alignment: Alignment.center,
+        child: const Icon(Icons.image_not_supported, color: Colors.grey, size: 40),
+      );
+    }
+
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      return Image.network(
+        path,
+        width: double.infinity,
+        height: ScreenUtil().setHeight(200),
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => Container(
+          width: double.infinity,
+          height: ScreenUtil().setHeight(180),
+          color: Colors.grey[200],
+          alignment: Alignment.center,
+          child: const Icon(Icons.broken_image, color: Colors.grey, size: 40),
+        ),
+      );
+    }
+
+    return Image.asset(
+      path,
+      width: double.infinity,
+      height: ScreenUtil().setHeight(200),
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => Container(
+        width: double.infinity,
+        height: ScreenUtil().setHeight(180),
+        color: Colors.grey[200],
+        alignment: Alignment.center,
+        child: const Icon(Icons.broken_image, color: Colors.grey, size: 40),
+      ),
+    );
+  }
 
   Widget _buildActionButton({
     required IconData icon,
@@ -41,7 +90,11 @@ class NewsFeedCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(icon, color: FB_DARK_PRIMARY, size: ScreenUtil().setSp(18)),
+            Icon(
+              icon,
+              color: FB_DARK_PRIMARY,
+              size: ScreenUtil().setSp(18),
+            ),
             SizedBox(width: ScreenUtil().setWidth(5)),
             CustomFont(
               text: label,
@@ -56,6 +109,11 @@ class NewsFeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final avatarProvider = _resolveImageProvider(profileImageUrl);
+    final currentAvatarProvider = _resolveImageProvider(currentUserImage);
+    final bool showImage =
+        hasImage || (imageUrl != null && imageUrl!.trim().isNotEmpty);
+
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
@@ -65,12 +123,14 @@ class NewsFeedCard extends StatelessWidget {
           children: [
             // Header Row
             Row(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 CircleAvatar(
                   radius: ScreenUtil().setSp(18),
-                  backgroundColor: Colors.grey[300],
-                  backgroundImage: NetworkImage(profileImage),
+                  backgroundColor: FB_LIGHT_PRIMARY,
+                  backgroundImage: avatarProvider,
+                  child: avatarProvider == null
+                      ? const Icon(Icons.person, color: FB_DARK_PRIMARY)
+                      : null,
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
@@ -113,21 +173,16 @@ class NewsFeedCard extends StatelessWidget {
             ),
             SizedBox(height: ScreenUtil().setHeight(8)),
 
-            // Dynamic Post Image
-            if (hasImage && postImage != null)
+            // Dynamic Post Image (Asset or Network with Fallback)
+            if (showImage)
               ClipRRect(
                 borderRadius: BorderRadius.circular(ScreenUtil().setSp(5)),
-                child: Image.network(
-                  postImage!,
-                  width: double.infinity,
-                  height: ScreenUtil().setHeight(200),
-                  fit: BoxFit.cover,
-                ),
+                child: _buildPostImage(imageUrl),
               ),
 
             SizedBox(height: ScreenUtil().setHeight(8)),
 
-            // Likes Counter Row
+            // Likes Row
             Row(
               children: [
                 Icon(
@@ -145,7 +200,7 @@ class NewsFeedCard extends StatelessWidget {
             ),
             const Divider(),
 
-            // Widget-Based Action Buttons
+            // Action Buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
@@ -173,8 +228,11 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: ScreenUtil().setSp(14),
-                  backgroundColor: Colors.grey[300],
-                  backgroundImage: NetworkImage(currentUserImage),
+                  backgroundColor: FB_LIGHT_PRIMARY,
+                  backgroundImage: currentAvatarProvider,
+                  child: currentAvatarProvider == null
+                      ? const Icon(Icons.person, size: 16, color: FB_DARK_PRIMARY)
+                      : null,
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(

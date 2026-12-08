@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 typedef PostData = Map<String, dynamic>;
 
@@ -34,7 +34,7 @@ class NewsFeedScreen extends StatelessWidget {
       'numOfLikes': 215,
       'date': '3 hrs ago',
       'hasImage': false,
-      'profileImage': 'https://picsum.photos/seed/boyetbarya/150/150',
+      'profileImage': '', // Tests empty avatar fallback
       'postImage': null,
     },
     {
@@ -115,14 +115,14 @@ class NewsFeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           userName: post['userName'] as String,
           postContent: post['postContent'] as String,
           numOfLikes: post['numOfLikes'] as int,
           date: post['date'] as String,
           hasImage: post['hasImage'] as bool,
-          profileImage: post['profileImage'] as String,
-          postImage: post['postImage'] as String?,
+          profileImageUrl: post['profileImage'] as String,
+          imageUrl: post['postImage'] as String?,
         );
       },
     );

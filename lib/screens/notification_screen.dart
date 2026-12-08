@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 
 typedef NotificationData = Map<String, String>;
 
@@ -26,11 +26,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'Pepito Manaloto Jr. III',
     ];
     final actions = [
-      {'post': 'Weekend Coffee Run', 'desc': 'Liked your photo.'},
-      {'post': 'Mobile Prog Lab 2A', 'desc': 'Commented: "Clean UI lods!"'},
-      {'post': 'Campus Sunset', 'desc': 'Shared your post to their story.'},
-      {'post': 'Half Marathon Prep', 'desc': 'Reacted to your update.'},
-      {'post': 'Study Group Notes', 'desc': 'Mentioned you in a comment.'},
+      {'post': 'Posted: Weekend Coffee Run', 'desc': 'Liked your photo.'},
+      {'post': 'Posted: Mobile Prog Lab 3A', 'desc': 'Commented: "Clean UI lods!"'},
+      {'post': 'Posted: Campus Sunset', 'desc': 'Shared your post to their story.'},
+      {'post': 'Posted: Half Marathon Prep', 'desc': 'Reacted to your update.'},
+      {'post': 'Posted: Study Group Notes', 'desc': 'Mentioned you in a comment.'},
     ];
 
     final user = users[index % users.length];
@@ -41,7 +41,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'post': action['post']!,
       'description': action['desc']!,
       'timeAgo': '${index + 1}h ago',
-      'avatar': 'https://picsum.photos/seed/notif${index + 1}/150/150',
+      'avatar': index == 2
+          ? '' // Tests empty image fallback
+          : 'https://picsum.photos/seed/notif${index + 1}/150/150',
     };
   });
 
@@ -55,12 +57,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = _notifications[index];
-          return notif.Notification(
+          return CustomInformation(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
             timeAgo: item['timeAgo']!,
-            avatarUrl: item['avatar']!,
+            imageUrl: item['avatar']!,
           );
         },
       ),
