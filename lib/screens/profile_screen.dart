@@ -180,7 +180,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // Non-IT Satire Posts on Profile Wall
   Widget _posts() {
     return Column(
       children: const [
@@ -217,20 +216,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
           name: 'Studied at',
           post: 'National University - Manila',
           description: 'Bachelor of Science in Information Technology (BSIT)',
-          imageUrl: 'https://picsum.photos/seed/numanila/200/200',
+          profileImageUrl: 'https://picsum.photos/seed/numanila/200/200',
+          atProfile: true,
         ),
         const Divider(height: 1),
         const CustomInformation(
           name: 'Works as',
           post: 'Media & Content Production Assistant',
           description: 'Podcast & Video Editing Workflow',
-          imageUrl: 'https://picsum.photos/seed/workspace/200/200',
+          profileImageUrl: 'https://picsum.photos/seed/workspace/200/200',
+          atProfile: true,
         ),
         const Divider(height: 1),
         CustomInformation(
           name: 'Lives in',
           post: 'Manila, Philippines',
           description: 'Public Speaking & Distance Running Enthusiast',
+          atProfile: true,
           icon: Icon(
             Icons.location_on,
             color: FB_PRIMARY,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../widgets/custom_info.dart';
 
-typedef NotificationData = Map<String, String>;
+typedef NotificationData = Map<String, dynamic>;
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -26,11 +26,31 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'Pepito Manaloto Jr. III',
     ];
     final actions = [
-      {'post': 'Posted: Weekend Coffee Run', 'desc': 'Liked your photo.'},
-      {'post': 'Posted: Mobile Prog Lab 3A', 'desc': 'Commented: "Clean UI lods!"'},
-      {'post': 'Posted: Campus Sunset', 'desc': 'Shared your post to their story.'},
-      {'post': 'Posted: Half Marathon Prep', 'desc': 'Reacted to your update.'},
-      {'post': 'Posted: Study Group Notes', 'desc': 'Mentioned you in a comment.'},
+      {
+        'post': 'Weekend Coffee Run',
+        'desc': 'Iced coffee muna bago mag-overthink sa buhay.',
+        'image': 'https://picsum.photos/id/1060/800/500',
+      },
+      {
+        'post': 'Campus Sunset',
+        'desc': 'Ganda ng sunset—parang ikaw, ang sarap titigan mula sa malayo.',
+        'image': 'https://picsum.photos/id/1036/800/500',
+      },
+      {
+        'post': 'Soul Searching',
+        'desc': 'Nag-soul searching sa bundok pero gutom lang ang nahanap.',
+        'image': 'https://picsum.photos/id/1018/800/500',
+      },
+      {
+        'post': 'Sahod Update',
+        'desc': 'Dumaan lang sa GCash para mag-hi tapos nag-goodbye agad.',
+        'image': '',
+      },
+      {
+        'post': 'Morning Jog',
+        'desc': 'Morning jog para kunwari fit, sabay dalawang extra rice.',
+        'image': 'https://picsum.photos/id/1043/800/500',
+      },
     ];
 
     final user = users[index % users.length];
@@ -40,9 +60,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'name': user,
       'post': action['post']!,
       'description': action['desc']!,
-      'timeAgo': '${index + 1}h ago',
-      'avatar': index == 2
-          ? '' // Tests empty image fallback
+      'date': '${index + 1}h ago',
+      'numOfLikes': (index + 1) * 15,
+      'imageUrl': action['image']!,
+      'profileImageUrl': index == 2
+          ? '' // Tests Enhancement 2 person icon fallback
           : 'https://picsum.photos/seed/notif${index + 1}/150/150',
     };
   });
@@ -58,11 +80,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
         itemBuilder: (context, index) {
           final item = _notifications[index];
           return CustomInformation(
-            name: item['name']!,
-            post: item['post']!,
-            description: item['description']!,
-            timeAgo: item['timeAgo']!,
-            imageUrl: item['avatar']!,
+            name: item['name'] as String,
+            post: item['post'] as String,
+            description: item['description'] as String,
+            date: item['date'] as String,
+            numOfLikes: item['numOfLikes'] as int,
+            imageUrl: item['imageUrl'] as String,
+            profileImageUrl: item['profileImageUrl'] as String,
           );
         },
       ),
